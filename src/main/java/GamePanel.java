@@ -1,5 +1,9 @@
 import javax.swing.*;
 import java.awt.*;
+import java.awt.image.BufferedImage;
+import javax.imageio.ImageIO;
+import java.io.IOException;
+
 
 public class GamePanel extends JPanel {
     public final static int GAME_WIDTH = 768;
@@ -7,14 +11,26 @@ public class GamePanel extends JPanel {
     private final GameLoop gameLoop = new GameLoop(this);
     private int x = 100;
 
+    private BufferedImage background;
+    private BufferedImage tamagotchi;
+
     public GamePanel() {
         setPreferredSize(new Dimension(
                 GAME_WIDTH, GAME_HEIGHT
         ));
-        //change later to a real background
-        setBackground(Color.BLACK);
+        background = loadImage("/room/Tamagochi_Background_Crop.png");
+        tamagotchi = loadImage("/characters/Katze-1.png");
         setDoubleBuffered(true);
         setFocusable(true);
+    }
+
+    private BufferedImage loadImage(String path) {
+        try {
+            return ImageIO.read(getClass().getResourceAsStream(path));
+        } catch (IOException | IllegalArgumentException e) {
+            e.printStackTrace();
+            return null;
+        }
     }
 
     public void startGame() {
@@ -30,10 +46,14 @@ public class GamePanel extends JPanel {
     }
 
     @Override
-    protected void paintComponent(Graphics g) {
-        super.paintComponent(g);
-        //placeholder for tamagotchi
-        g.setColor(Color.ORANGE);
-        g.fillRect(x, 200, 48, 48);
+    protected void paintComponent(Graphics graphics) {
+        super.paintComponent(graphics);
+        if (background != null) {
+            graphics.drawImage(background, 0, 0, getWidth(), getHeight(), this);
+        }
+
+        if (tamagotchi != null) {
+            graphics.drawImage(tamagotchi, 400, 300, 128, 128, this);
+        }
     }
 }
