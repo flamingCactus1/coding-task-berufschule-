@@ -29,7 +29,19 @@ public class Pet {
     public boolean isSleeping()    { return sleeping; }
     public boolean needsMedicine() { return needsMedicine; }
 
-     // gibt true zurück wenn sich der Wert geädert hat und validiert den Bereich
+    public void setType(PetType type) {
+        if (this.type == type) return;
+        this.type = type;
+        fireChanged();
+    }
+
+    public void setSleeping(boolean sleeping) {
+        if (this.sleeping == sleeping) return;
+        this.sleeping = sleeping;
+        fireChanged();
+    }
+
+     // Hilfsmethode gibt true zurück wenn sich der Wert geädert hat und validiert den Bereich
     private boolean changeValue(Need need, int aenderung) {
         int oldValue = values.get(need);
         int newValue = oldValue + aenderung;
@@ -43,6 +55,20 @@ public class Pet {
         values.put(need, newValue);
         return oldValue != newValue;
 
+    }
+
+    public void addListener(PetListener listener) {
+        listeners.add(listener);
+    }
+    public void removeListener(PetListener listener) {
+        listeners.remove(listener);
+    }
+
+    // benachrichtigt alle registrierten Listener, indem es bei jedem einzelnen die Methode onPetChanged() aufruft.
+    private void fireChanged() {
+        for (PetListener l : listeners) {
+            l.onPetChanged(this);
+        }
     }
 
 }
