@@ -8,6 +8,9 @@ import java.util.concurrent.CopyOnWriteArrayList;
 public class Pet {
     public static final int MAX_VALUE = 4;
     public static final int MIN_VALUE = 0;
+    private static final int SICK_THRESHOLD = 1;   // Balken mit Wert <= 1 zählen als "fast leer"
+    private static final int SICK_COUNT = 3;       // ab 3 solchen Balken: Medizin nötig
+    private static final int MEDICINE_TARGET = 2; //gibt 2 dazu. Balken teht auf 3 von 4
 
     private final Map<Need, Integer> values = new EnumMap<>(Need.class);
     private final List<PetListener> listeners = new CopyOnWriteArrayList<>();
@@ -85,4 +88,35 @@ public class Pet {
     public void goOutside() { doCareAction(Need.OUTDOOR); }
     public void pet()       { doCareAction(Need.HEART); }
 
+    // für die zeitgesteuerte Senkung der Balken
+    public void decreaseNeeds() {
+        for (Need need : Need.values()) {
+            changeValue(need, -1);
+        }
+        if (!needsMedicine && countLowNeeds() >= SICK_COUNT) {
+            needsMedicine = true;
+        }
+        fireChanged();
+    }
+
+    // Hilfsmethode für decreaseNeeds
+    private int countLowNeeds() {
+        int count = 0;
+        for (Need need : Need.values()) {
+            if (values.get(need) <= SICK_THRESHOLD) count++;
+        }
+        return count;
+    }
+
+    // setzt Werte zurück auf
+    public void giveMedicine() {
+        if (sleeping || !needsMedicine) return;
+        for (Need need : Need.values()) {
+            if (values.get(need) <= SICK_THRESHOLD) {
+                values.put(need, MEDICINE_TARGET);
+            }
+        }
+        needsMedicine = false;
+        fireChanged();
+    }
 }
