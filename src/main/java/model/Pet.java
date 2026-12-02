@@ -1,0 +1,48 @@
+package model;
+
+import java.util.EnumMap;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.CopyOnWriteArrayList;
+
+public class Pet {
+    public static final int MAX_VALUE = 4;
+    public static final int MIN_VALUE = 0;
+
+    private final Map<Need, Integer> values = new EnumMap<>(Need.class);
+    private final List<PetListener> listeners = new CopyOnWriteArrayList<>();
+    private PetType type = PetType.PET_1;
+    private boolean sleeping = false;
+    private boolean needsMedicine = false;
+
+    // Constructor
+    public Pet() {
+        // setzt MAX_VALUE bei allen Needs im Enum
+        for (int i = 0; i < Need.values().length; i++) {
+            values.put(Need.values()[i], MAX_VALUE);
+        }
+    }
+
+    // Getter
+    public int getValue(Need need) { return values.get(need); }
+    public PetType getType()       { return type; }
+    public boolean isSleeping()    { return sleeping; }
+    public boolean needsMedicine() { return needsMedicine; }
+
+     // gibt true zurück wenn sich der Wert geädert hat und validiert den Bereich
+    private boolean changeValue(Need need, int aenderung) {
+        int oldValue = values.get(need);
+        int newValue = oldValue + aenderung;
+
+        if (newValue < MIN_VALUE) {
+            newValue = MIN_VALUE;
+        } else if (newValue > MAX_VALUE) {
+            newValue = MAX_VALUE;
+        }
+
+        values.put(need, newValue);
+        return oldValue != newValue;
+
+    }
+
+}
