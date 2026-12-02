@@ -71,4 +71,18 @@ public class Pet {
         }
     }
 
+    // Hilfsmethode für die care-methoden. fireChange nur wenn Änderung.
+    private void doCareAction(Need need) {
+        if (sleeping) return;
+        if (changeValue(need, +1)) {
+            fireChanged();
+        }
+    }
+
+    // care-methoden
+    public void feed()      { doCareAction(Need.FOOD); }
+    public void giveDrink() { doCareAction(Need.DRINK); }
+    public void goOutside() { doCareAction(Need.OUTDOOR); }
+    public void pet()       { doCareAction(Need.HEART); }
+
 }
