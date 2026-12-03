@@ -37,7 +37,6 @@ public class SaveManager {
         if (!Files.isRegularFile(Config.SAVE_PATH)) {
             return null;
         }
-
         try {
             SavedState savedState = gson.fromJson(Files.readString(Config.SAVE_PATH), SavedState.class);
             if (savedState == null || savedState.getLasSeen() == null) {
