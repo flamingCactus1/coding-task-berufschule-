@@ -18,8 +18,8 @@ public class GamePanel extends JPanel {
         setPreferredSize(new Dimension(
                 GAME_WIDTH, GAME_HEIGHT
         ));
-        background = loadImage("/room/Tamagochi_Background_Crop.png");
-        tamagotchi = loadImage("/characters/Katze-1.png");
+        background = loadImage("/room/tamagotchi_background_crop.png");
+        tamagotchi = loadImage("/characters/katze-1.png");
         setDoubleBuffered(true);
         setFocusable(true);
     }
