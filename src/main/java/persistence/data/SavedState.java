@@ -1,11 +1,13 @@
-package persistence;
+package persistence.data;
 
 import lombok.Builder;
+import lombok.Getter;
 
 import java.time.Instant;
 import java.util.Map;
 
 @Builder
+@Getter
 public class SavedState {
     private AnimalType animalType;
     private Map<Need, Integer> needs;

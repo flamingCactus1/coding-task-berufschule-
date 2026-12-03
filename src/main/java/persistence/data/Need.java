@@ -1,4 +1,4 @@
-package persistence;
+package persistence.data;
 
 public enum Need {
     HEALTH("health"),

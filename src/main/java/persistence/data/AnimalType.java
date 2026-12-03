@@ -1,4 +1,4 @@
-package persistence;
+package persistence.data;
 
 public enum AnimalType {
     CAT("cat"),
