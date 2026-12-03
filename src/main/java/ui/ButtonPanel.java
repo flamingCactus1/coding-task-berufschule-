@@ -40,8 +40,37 @@ public class ButtonPanel extends JPanel {
         add(petButton);
         add(medicineButton);
         add(sleepButton);
+
+        updateState(false, false);
     }
 
+
+    public void updateState(boolean sleeping, boolean needsMedicine) {
+        // medecine u see only if needsMedicine == true
+        medicineButton.setVisible(needsMedicine);
+
+        // if he sleep trun off all buttons and change button sleep to "Aufwecken"
+        if (sleeping) {
+            eatButton.setEnabled(false);
+            drinkButton.setEnabled(false);
+            walkButton.setEnabled(false);
+            petButton.setEnabled(false);
+            medicineButton.setEnabled(false);
+
+            sleepButton.setEnabled(true);
+            sleepButton.setText("Aufwecken");
+        } else {
+            // dont sleep all buttons avalible change back to "Tiefschlaf"
+            eatButton.setEnabled(true);
+            drinkButton.setEnabled(true);
+            walkButton.setEnabled(true);
+            petButton.setEnabled(true);
+            medicineButton.setEnabled(true);
+
+            sleepButton.setEnabled(true);
+            sleepButton.setText("Tiefschlaf");
+        }
+    }
 
     public JButton getEatButton() {
         return eatButton;
