@@ -2,6 +2,7 @@ package persistence.data;
 
 import lombok.Builder;
 import lombok.Getter;
+import model.Need;
 
 import java.time.Instant;
 import java.util.Map;

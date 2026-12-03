@@ -4,7 +4,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import persistence.data.AnimalType;
-import persistence.data.Need;
+import model.Need;
 import persistence.data.SavedState;
 import utils.Config;
 
@@ -55,7 +55,7 @@ public class SaveManagerTest {
 
     private static SavedState sampleState() {
         Map<Need, Integer> needs = new EnumMap<>(Need.class);
-        needs.put(Need.HEALTH, 90);
+        needs.put(Need.HEART, 90);
         needs.put(Need.HUNGER, 40);
         needs.put(Need.THIRST, 55);
         needs.put(Need.WALK, 10);
@@ -183,7 +183,7 @@ public class SaveManagerTest {
 
         SavedState second = SavedState.builder()
                 .animalType(AnimalType.OWL)
-                .needs(Map.of(Need.HEALTH, 1))
+                .needs(Map.of(Need.HEART, 1))
                 .lasSeen(Instant.parse("2027-02-02T02:02:02Z"))
                 .build();
         SaveManager.save(second);
@@ -191,7 +191,7 @@ public class SaveManagerTest {
         SavedState loaded = SaveManager.load();
         assertNotNull(loaded);
         assertEquals(AnimalType.OWL, loaded.getAnimalType());
-        assertEquals(Map.of(Need.HEALTH, 1), loaded.getNeeds());
+        assertEquals(Map.of(Need.HEART, 1), loaded.getNeeds());
         assertEquals(Instant.parse("2027-02-02T02:02:02Z"), loaded.getLasSeen());
     }
 
