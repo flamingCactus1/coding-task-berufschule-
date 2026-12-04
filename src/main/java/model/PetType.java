@@ -1,7 +1,15 @@
 package model;
 
 public enum PetType {
-    PET_1,
-    PET_2,
-    PET_3
+    CAT("cat"),
+    HORSE("horse"),
+    OWL("owl");
+
+    private final String type;
+
+    PetType(String type) {
+        this.type = type;
+    }
+
+    public String getType() {return type;}
 }
