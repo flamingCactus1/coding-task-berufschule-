@@ -5,7 +5,7 @@ import org.junit.jupiter.api.Test;
 import java.util.EnumMap;
 import java.util.Map;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class PetTest {
 
@@ -184,7 +184,7 @@ public class PetTest {
         Pet pet = new Pet();
         int[] counter = {0};
         pet.addListener(p -> counter[0]++);
-        pet.setType(PetType.PET_2);
+        pet.setType(PetType.OWL);
         pet.setSleeping(true);
         assertEquals(2, counter[0]);
     }
@@ -206,8 +206,8 @@ public class PetTest {
     void changingTypeKeepsValues() {
         Pet pet = new Pet();
         pet.decreaseNeeds();
-        pet.setType(PetType.PET_3);
-        assertEquals(PetType.PET_3, pet.getType());
+        pet.setType(PetType.OWL);
+        assertEquals(PetType.OWL, pet.getType());
         assertEquals(Pet.MAX_VALUE - 1, pet.getValue(Need.FOOD));
     }
 
@@ -219,17 +219,17 @@ public class PetTest {
         Map<Need, Integer> m = new EnumMap<>(Need.class);
         m.put(Need.FOOD, 99);
         m.put(Need.DRINK, -4);
-        pet.restore(PetType.PET_2, m, false, false);
+        pet.restore(PetType.HORSE, m, false, false);
         assertEquals(Pet.MAX_VALUE, pet.getValue(Need.FOOD));
         assertEquals(Pet.MIN_VALUE, pet.getValue(Need.DRINK));
         assertEquals(Pet.MAX_VALUE, pet.getValue(Need.OUTDOOR));   // fehlte -> Startwert
-        assertEquals(PetType.PET_2, pet.getType());
+        assertEquals(PetType.HORSE, pet.getType());
     }
 
     @Test
     void restoreSetsFlags() {
         Pet pet = new Pet();
-        pet.restore(PetType.PET_1, new EnumMap<>(Need.class), true, true);
+        pet.restore(PetType.CAT, new EnumMap<>(Need.class), true, true);
         assertTrue(pet.needsMedicine());
         assertTrue(pet.isSleeping());
     }

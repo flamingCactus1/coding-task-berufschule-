@@ -1,10 +1,10 @@
 package persistence.management;
 
+import model.Need;
+import model.PetType;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import persistence.data.AnimalType;
-import model.Need;
 import persistence.data.SavedState;
 import utils.Config;
 
@@ -55,12 +55,12 @@ public class SaveManagerTest {
 
     private static SavedState sampleState() {
         Map<Need, Integer> needs = new EnumMap<>(Need.class);
-        needs.put(Need.HEART, 90);
-        needs.put(Need.HUNGER, 40);
-        needs.put(Need.THIRST, 55);
-        needs.put(Need.WALK, 10);
+        needs.put(Need.HEART, 4);
+        needs.put(Need.FOOD, 2);
+        needs.put(Need.DRINK, 3);
+        needs.put(Need.OUTDOOR, 1);
         return SavedState.builder()
-                .animalType(AnimalType.HORSE)
+                .petType(PetType.HORSE)
                 .needs(needs)
                 .needsMedicine(true)
                 .isSleeping(true)
@@ -136,7 +136,7 @@ public class SaveManagerTest {
 
         assertNotNull(loaded);
         assertEquals(LAST_SEEN, loaded.getLasSeen());
-        assertNull(loaded.getAnimalType());
+        assertNull(loaded.getPetType());
         assertNull(loaded.getNeeds());
         assertNull(loaded.getLastTick());
     }
@@ -165,7 +165,7 @@ public class SaveManagerTest {
         SaveManager.save(sampleState());
 
         String json = Files.readString(Config.SAVE_PATH);
-        assertTrue(json.contains("\"animalType\": \"HORSE\""), json);
+        assertTrue(json.contains("\"petType\": \"HORSE\""), json);
         assertTrue(json.contains("\"lasSeen\": \"2026-01-15T10:30:00Z\""), json);
         assertTrue(json.contains("\n"), "expected pretty-printed output");
     }
@@ -182,7 +182,7 @@ public class SaveManagerTest {
         SaveManager.save(sampleState());
 
         SavedState second = SavedState.builder()
-                .animalType(AnimalType.OWL)
+                .petType(PetType.OWL)
                 .needs(Map.of(Need.HEART, 1))
                 .lasSeen(Instant.parse("2027-02-02T02:02:02Z"))
                 .build();
@@ -190,7 +190,7 @@ public class SaveManagerTest {
 
         SavedState loaded = SaveManager.load();
         assertNotNull(loaded);
-        assertEquals(AnimalType.OWL, loaded.getAnimalType());
+        assertEquals(PetType.OWL, loaded.getPetType());
         assertEquals(Map.of(Need.HEART, 1), loaded.getNeeds());
         assertEquals(Instant.parse("2027-02-02T02:02:02Z"), loaded.getLasSeen());
     }
@@ -216,7 +216,7 @@ public class SaveManagerTest {
         SavedState loaded = SaveManager.load();
 
         assertNotNull(loaded);
-        assertEquals(original.getAnimalType(), loaded.getAnimalType());
+        assertEquals(original.getPetType(), loaded.getPetType());
         assertEquals(original.getNeeds(), loaded.getNeeds());
         assertEquals(original.isNeedsMedicine(), loaded.isNeedsMedicine());
         assertEquals(original.isSleeping(), loaded.isSleeping());
@@ -236,16 +236,16 @@ public class SaveManagerTest {
 
     @Test
     void roundTrip_preservesEveryAnimalType() throws IOException {
-        for (AnimalType type : AnimalType.values()) {
+        for (PetType type : PetType.values()) {
             SaveManager.save(SavedState.builder()
-                    .animalType(type)
+                    .petType(type)
                     .lasSeen(LAST_SEEN)
                     .build());
 
             SavedState loaded = SaveManager.load();
 
             assertNotNull(loaded, "failed to load " + type);
-            assertEquals(type, loaded.getAnimalType());
+            assertEquals(type, loaded.getPetType());
         }
     }
 
@@ -256,7 +256,7 @@ public class SaveManagerTest {
         SavedState loaded = SaveManager.load();
 
         assertNotNull(loaded);
-        assertNull(loaded.getAnimalType());
+        assertNull(loaded.getPetType());
         assertNull(loaded.getNeeds());
         assertNull(loaded.getLastTick());
         assertFalse(loaded.isNeedsMedicine());

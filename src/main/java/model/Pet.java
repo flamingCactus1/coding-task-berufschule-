@@ -14,7 +14,7 @@ public class Pet {
 
     private final Map<Need, Integer> values = new EnumMap<>(Need.class);
     private final List<PetListener> listeners = new CopyOnWriteArrayList<>();
-    private PetType type = PetType.PET_1;
+    private PetType type = PetType.HORSE;
     private boolean sleeping = false;
     private boolean needsMedicine = false;
 

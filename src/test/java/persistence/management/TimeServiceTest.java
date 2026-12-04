@@ -1,5 +1,6 @@
 package persistence.management;
 
+import model.Need;
 import model.Pet;
 import org.junit.jupiter.api.Test;
 
