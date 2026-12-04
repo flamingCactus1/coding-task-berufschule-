@@ -1,32 +1,43 @@
 package persistence.management;
 
-import lombok.Getter;
 import model.Pet;
-import utils.Config;
 
-import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
-import java.util.stream.IntStream;
 
-@Getter
+/**
+ * The only place with time logic. The Swing timer just calls catchUp(Instant.now()).
+ * lastTick lives here, not in Pet.
+ */
 public class TimeService {
 
-    public static final int MAX_TICKS = 4;
-
     private final Pet pet;
-    private final Clock clock;
-    private Instant lastTick;
+    private final long tickMinutes;
+    private final long maxTicks;
+    private Instant lastTick; // null = fresh start / old save without lastTick
 
-    public TimeService(Pet pet, Clock clock, Instant lastTick) {
+    public TimeService(Pet pet, Instant lastTick, long tickMinutes, long maxTicks) {
+        if (tickMinutes <= 0) throw new IllegalArgumentException("tickMinutes must be > 0");
         this.pet = pet;
-        this.clock = clock;
         this.lastTick = lastTick;
+        this.tickMinutes = tickMinutes;
+        this.maxTicks = maxTicks;
     }
 
-    public int catchUp() {
-        Instant now = clock.instant();
+    /** Needed when saving (SavedState.lastTick). */
+    public Instant getLastTick() {
+        return lastTick;
+    }
 
+    /** @return number of ticks that were applied */
+    public long catchUp(Instant now) {
+        if (lastTick == null) {
+            lastTick = now;
+            return 0;
+        }
+
+        // Sleeping pet: nothing is calculated. Move lastTick forward, otherwise
+        // the whole sleep time would be charged the moment the pet wakes up.
         if (pet.isSleeping()) {
             lastTick = now;
             return 0;
@@ -34,23 +45,34 @@ public class TimeService {
 
         Duration elapsed = Duration.between(lastTick, now);
 
+        // System clock set back: 0 ticks, re-anchor
         if (elapsed.isNegative()) {
             lastTick = now;
             return 0;
         }
 
-        long rawTicks = elapsed.toMinutes() / Config.TICK_MINUTES;
-        int ticks = (int) Math.min(rawTicks, MAX_TICKS);
-
-        IntStream.range(0, ticks).forEach(i -> pet.decreaseNeeds());
-
-        if (rawTicks > MAX_TICKS) {
-            lastTick = now;
-        } else {
-            lastTick = lastTick.plus(Duration.ofMinutes((long) ticks * Config.TICK_MINUTES));
+        long ticks = elapsed.toMinutes() / tickMinutes;
+        if (ticks == 0) {
+            return 0;
         }
+
+        if (ticks > maxTicks) {
+            // Very long pause: cap and drop the rest
+            ticks = maxTicks;
+            applyTicks(ticks);
+            lastTick = now;
+            return ticks;
+        }
+
+        applyTicks(ticks);
+        // NOT "now": keeps the remainder (e.g. 30 of 90 minutes)
+        lastTick = lastTick.plus(Duration.ofMinutes(ticks * tickMinutes));
         return ticks;
     }
 
-
+    private void applyTicks(long ticks) {
+        for (long i = 0; i < ticks; i++) {
+            pet.decreaseNeeds();
+        }
+    }
 }
