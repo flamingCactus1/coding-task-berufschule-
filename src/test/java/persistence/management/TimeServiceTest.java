@@ -10,7 +10,6 @@ import java.time.Instant;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static utils.Config.TICK_MINUTES;
-import static utils.Config.TICK_INTERVAL_MS_FOR_TESTING;
 
 class TimeServiceTest {
 
