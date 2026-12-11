@@ -25,10 +25,6 @@
             <version>RELEASE</version>
             <scope>test</scope>
         </dependency>
-    </dependencies>
-
-    <dependencies>
-        <!-- Optional: JSON save files -->
         <dependency>
             <groupId>com.google.code.gson</groupId>
             <artifactId>gson</artifactId>
