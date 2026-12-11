@@ -1,21 +1,20 @@
 package ui;
 
+import model.Need;
 import org.junit.jupiter.api.Test;
-import ui.BarPanel.Need;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class BarPanelTest {
 
     @Test
     void defaultLevelIsMaxFour() {
-        BarPanel panel = new BarPanel(Need.HUNGER);
-
+        BarPanel panel = new BarPanel(Need.FOOD);
         assertEquals(4, panel.getLevel(), "The starting level of the scale should be 4");
     }
 
     @Test
     void setLevelUpdatesValueWithinRange() {
-        BarPanel panel = new BarPanel(Need.HUNGER);
+        BarPanel panel = new BarPanel(Need.FOOD);
 
         panel.setLevel(1);
         assertEquals(1, panel.getLevel());
@@ -32,7 +31,7 @@ public class BarPanelTest {
 
     @Test
     void setLevelIgnoresInvalidValues() {
-        BarPanel panel = new BarPanel(Need.HUNGER);
+        BarPanel panel = new BarPanel(Need.FOOD);
         panel.setLevel(3);
 
         panel.setLevel(0);
@@ -44,9 +43,9 @@ public class BarPanelTest {
 
     @Test
     void allNeedTypesCanBeInstantiated() {
-        assertDoesNotThrow(() -> new BarPanel(Need.HUNGER));
-        assertDoesNotThrow(() -> new BarPanel(Need.THIRSTINESS));
-        assertDoesNotThrow(() -> new BarPanel(Need.HEALTH));
-        assertDoesNotThrow(() -> new BarPanel(Need.WALK));
+        assertDoesNotThrow(() -> new BarPanel(Need.FOOD));
+        assertDoesNotThrow(() -> new BarPanel(Need.DRINK));
+        assertDoesNotThrow(() -> new BarPanel(Need.OUTDOOR));
+        assertDoesNotThrow(() -> new BarPanel(Need.HEART));
     }
 }
