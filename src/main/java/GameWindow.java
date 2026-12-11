@@ -1,3 +1,5 @@
+import view.GamePanel;
+
 import javax.swing.*;
 
 public class GameWindow extends JFrame {

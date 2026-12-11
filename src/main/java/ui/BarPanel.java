@@ -1,6 +1,8 @@
 package ui;
 
 import model.Need;
+import model.Pet;
+import model.PetListener;
 
 import javax.imageio.ImageIO;
 import javax.swing.JPanel;
@@ -10,7 +12,7 @@ import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.io.InputStream;
 
-public class BarPanel extends JPanel {
+public class BarPanel extends JPanel implements PetListener {
 
 
     private Need need;
@@ -81,5 +83,10 @@ public class BarPanel extends JPanel {
     @Override
     public Dimension getPreferredSize() {
         return new Dimension(22, 100);
+    }
+
+    @Override
+    public void onPetChanged(Pet pet) {
+        setLevel(pet.getValue(need));
     }
 }

@@ -20,6 +20,27 @@ public class PetView extends JPanel implements PetListener {
         setOpaque(false);
     }
 
+    private String feedbackSprite;
+    private Timer feedbackTimer;
+
+    public void showFeedback(String name) {
+
+        feedbackSprite = name;
+        repaint();
+
+        if (feedbackTimer != null) {
+            feedbackTimer.stop();
+        }
+
+        feedbackTimer = new Timer(1000, e -> {
+            feedbackSprite = null;
+            repaint();
+        });
+
+        feedbackTimer.setRepeats(false);
+        feedbackTimer.start();
+    }
+
     @Override
     protected void paintComponent(Graphics g) {
 
@@ -50,8 +71,10 @@ public class PetView extends JPanel implements PetListener {
         g.drawImage(sprite, x, y, this);
     }
 
+
+
     @Override
-    public void onPetChanged() {
+    public void onPetChanged(Pet pet) {
         repaint();
     }
 }

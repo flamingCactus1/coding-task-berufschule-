@@ -4,7 +4,7 @@ import javax.swing.*;
 
 public class MainFrame extends JFrame {
 
-    public MainFrame() {
+    public MainFrame(GamePanel gamePanel) {
 
         setTitle("Tamagotchi");
 
@@ -16,6 +16,6 @@ public class MainFrame extends JFrame {
 
         setLocationRelativeTo(null);
 
-        setContentPane(new GamePanel());
+        setContentPane(gamePanel);
     }
 }

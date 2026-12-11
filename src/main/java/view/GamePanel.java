@@ -1,5 +1,10 @@
 package view;
 
+import model.Pet;
+import model.Need;
+import ui.BarPanel;
+import ui.ButtonPanel;
+import ui.ItemOverlay;
 import util.SpriteLoader;
 
 import javax.swing.*;
@@ -17,7 +22,13 @@ public class GamePanel extends JPanel {
 
     private final BufferedImage background;
 
-    public GamePanel() {
+    // NEU: Views für den GameController
+    private final PetView petView;
+    private final ButtonPanel buttonPanel;
+    private final ItemOverlay itemOverlay;
+    private final BarPanel[] bars;
+
+    public GamePanel(Pet pet) {
 
         setLayout(new BorderLayout());
 
@@ -35,13 +46,53 @@ public class GamePanel extends JPanel {
         topPanel.add(barContainer, BorderLayout.CENTER);
         topPanel.add(animalButton, BorderLayout.EAST);
 
+        // NEU: Statusbalken erstellen
+        JPanel barsPanel = new JPanel(
+                new GridLayout(1, Need.values().length, 5, 5)
+        );
+        barsPanel.setOpaque(false);
+
+        bars = new BarPanel[Need.values().length];
+
+        for (int i = 0; i < Need.values().length; i++) {
+            bars[i] = new BarPanel(Need.values()[i]);
+            barsPanel.add(bars[i]);
+        }
+
+        barContainer.add(barsPanel, BorderLayout.CENTER);
+
         // Mittlerer Bereich
         petPanel = new JPanel(new BorderLayout());
         petPanel.setOpaque(false);
 
+        // NEU: PetView und Feedback-Overlay
+        petView = new PetView(pet);
+        itemOverlay = new ItemOverlay();
+
+        JPanel overlayPanel = new JPanel();
+        overlayPanel.setOpaque(false);
+        overlayPanel.setLayout(new OverlayLayout(overlayPanel));
+
+        petView.setAlignmentX(0.5f);
+        petView.setAlignmentY(0.5f);
+
+        itemOverlay.setAlignmentX(0.5f);
+        itemOverlay.setAlignmentY(0.5f);
+
+        overlayPanel.add(itemOverlay);
+        overlayPanel.add(petView);
+
+        petPanel.add(overlayPanel, BorderLayout.CENTER);
+
         // Unterer Bereich
         actionPanel = new JPanel(new BorderLayout());
         actionPanel.setOpaque(false);
+
+        // NEU: Aktionsbuttons
+        buttonPanel = new ButtonPanel();
+        buttonPanel.setOpaque(false);
+
+        actionPanel.add(buttonPanel, BorderLayout.CENTER);
 
         add(topPanel, BorderLayout.NORTH);
         add(petPanel, BorderLayout.CENTER);
@@ -75,5 +126,21 @@ public class GamePanel extends JPanel {
 
     public JButton getAnimalButton() {
         return animalButton;
+    }
+
+    public PetView getPetView() {
+        return petView;
+    }
+
+    public ButtonPanel getButtonPanel() {
+        return buttonPanel;
+    }
+
+    public ItemOverlay getItemOverlay() {
+        return itemOverlay;
+    }
+
+    public BarPanel[] getBars() {
+        return bars.clone();
     }
 }
