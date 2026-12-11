@@ -10,12 +10,12 @@ public class ButtonPanelTest {
     void panelHasAllSixButtons() {
         ButtonPanel panel = new ButtonPanel();
 
-        assertNotNull(panel.getEatButton(), "Eat button should exist");
-        assertNotNull(panel.getDrinkButton(), "Drink button should exist");
-        assertNotNull(panel.getWalkButton(), "Walk button should exist");
-        assertNotNull(panel.getPetButton(), "Pet button should exist");
-        assertNotNull(panel.getMedicineButton(), "Medicine button should exist");
-        assertNotNull(panel.getSleepButton(), "Sleep button should exist");
+        assertNotNull(panel.getEatButton(), "Кнопка Essen має існувати");
+        assertNotNull(panel.getDrinkButton(), "Кнопка Trinken має існувати");
+        assertNotNull(panel.getWalkButton(), "Кнопка Rausgehen має існувати");
+        assertNotNull(panel.getPetButton(), "Кнопка Streicheln має існувати");
+        assertNotNull(panel.getMedicineButton(), "Кнопка Medizin має існувати");
+        assertNotNull(panel.getSleepButton(), "Кнопка Tiefschlaf має існувати");
     }
 
     @Test
@@ -34,9 +34,9 @@ public class ButtonPanelTest {
     void layoutIsGridLayoutTwoByThree() {
         ButtonPanel panel = new ButtonPanel();
 
-        assertTrue(panel.getLayout() instanceof GridLayout, "Layout manager should be GridLayout");
+        assertTrue(panel.getLayout() instanceof GridLayout, "Менеджер компонування має бути GridLayout");
         GridLayout layout = (GridLayout) panel.getLayout();
-        assertEquals(2, layout.getRows(), "Should have 2 rows");
-        assertEquals(3, layout.getColumns(), "Should have 3 columns");
+        assertEquals(2, layout.getRows(), "Має бути 2 рядки");
+        assertEquals(3, layout.getColumns(), "Має бути 3 стовпчики");
     }
 }
