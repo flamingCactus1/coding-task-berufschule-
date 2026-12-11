@@ -1,3 +1,5 @@
+import view.GamePanel;
+
 public class GameLoop implements Runnable{
 
     private static final int UPS = 60;
