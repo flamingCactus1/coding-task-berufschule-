@@ -1,6 +1,6 @@
 package ui;
 
-import model.Need; // <-- 1. ІМПОРТУЄМО ПРАВИЛЬНИЙ ENUM
+import model.Need;
 
 import javax.imageio.ImageIO;
 import javax.swing.JPanel;
