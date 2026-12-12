@@ -18,26 +18,32 @@ public class SpriteLoader {
         private SpriteLoader() {
         }
 
+    private static final String[] FOLDERS = {
+            "", "/sprites", "/characters", "/room", "/icons",
+            "/food", "/drinks", "/medicine"
+    };
+
+    private static BufferedImage load(String name) {
+        for (String folder : FOLDERS) {
+            URL url = SpriteLoader.class.getResource(folder + "/" + name + ".png");
+            if (url != null) {
+                try {
+                    return ImageIO.read(url);
+                } catch (IOException e) {
+                    System.err.println(e.getMessage());
+                }
+            }
+        }
+        return null;
+    }
+
         public static BufferedImage get(String name) {
 
             if (cache.containsKey(name)) {
                 return cache.get(name);
             }
 
-            BufferedImage image = null;
-
-            try {
-                URL url = SpriteLoader.class.getResource(
-                        "/sprites/" + name + ".png"
-                );
-
-                if (url != null) {
-                    image = ImageIO.read(url);
-                }
-
-            } catch (IOException e) {
-                System.err.println(e.getMessage());
-            }
+            BufferedImage image = load(name);
 
             if (image == null) {
                 System.err.println("Sprite fehlt: " + name);

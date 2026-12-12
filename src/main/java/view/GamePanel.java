@@ -32,7 +32,7 @@ public class GamePanel extends JPanel {
 
         setLayout(new BorderLayout());
 
-        background = SpriteLoader.get("background");
+        background = SpriteLoader.get("tamagotchi_background_crop");
 
         // Oberer Bereich
         topPanel = new JPanel(new BorderLayout());

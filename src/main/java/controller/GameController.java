@@ -1,10 +1,12 @@
 package controller;
 
+import model.ItemType;
 import model.Pet;
 import model.PetListener;
 import persistence.management.TimeService;
 import ui.BarPanel;
 import ui.ButtonPanel;
+import utils.ItemCatalog;
 import view.GamePanel;
 
 import javax.swing.*;
@@ -16,6 +18,7 @@ public class GameController {
     private final TimeService timeService;
     private final GamePanel view;
     private final Timer timer;
+    private Runnable onTicksApplied = () -> {};
 
     public GameController(Pet pet,
                           TimeService timeService,
@@ -36,25 +39,25 @@ public class GameController {
         ButtonPanel buttons = view.getButtonPanel();
 
         buttons.getEatButton().addActionListener(e ->
-                care(pet::feed, "food", "Essen"));
+                care(pet::feed, ItemCatalog.random(ItemType.FOOD)));
 
         buttons.getDrinkButton().addActionListener(e ->
-                care(pet::giveDrink, "drink", "Trinken"));
+                care(pet::giveDrink, ItemCatalog.random(ItemType.DRINK)));
 
         buttons.getWalkButton().addActionListener(e ->
-                care(pet::goOutside, "outdoor", "Rausgehen"));
+                care(pet::goOutside, "draussen_icon", "Rausgehen"));
 
         buttons.getPetButton().addActionListener(e ->
-                care(pet::pet, "heart", "Streicheln"));
+                care(pet::pet, "gesundheit_icon", "Streicheln"));
 
         buttons.getMedicineButton().addActionListener(e -> {
             if (pet.needsMedicine()) {
-                care(pet::giveMedicine, "medicine", "Medizin");
+                care(pet::giveMedicine, ItemCatalog.random(ItemType.MEDICINE));
             }
         });
 
         buttons.getSleepButton().addActionListener(e -> {
-            timeService.catchUp(Instant.now());
+            tick();
 
             pet.setSleeping(!pet.isSleeping());
 
@@ -65,8 +68,7 @@ public class GameController {
             );
         });
 
-        timer = new Timer(1000, e ->
-                timeService.catchUp(Instant.now()));
+        timer = new Timer(1000, e -> tick());
     }
 
     private void register(PetListener listener) {
@@ -84,8 +86,28 @@ public class GameController {
         view.getItemOverlay().show(sprite, label);
     }
 
+    private void care(Runnable action,
+                      String sprite) {
+
+        if (pet.isSleeping()) return;
+
+        action.run();
+        view.getItemOverlay().show(sprite);
+    }
+
+    public void setOnTicksApplied(Runnable onTicksApplied) {
+        this.onTicksApplied = onTicksApplied;
+    }
+
+    private void tick() {
+        long ticks = timeService.catchUp(Instant.now());
+        if (ticks > 0) {
+            onTicksApplied.run();
+        }
+    }
+
     public void start() {
-        timeService.catchUp(Instant.now());
+        tick();
         timer.start();
     }
 
