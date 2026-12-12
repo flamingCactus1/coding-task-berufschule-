@@ -3,6 +3,7 @@ package controller;
 import model.ItemType;
 import model.Pet;
 import model.PetListener;
+import model.PetType;
 import persistence.management.TimeService;
 import ui.BarPanel;
 import ui.ButtonPanel;
@@ -37,6 +38,12 @@ public class GameController {
         register(view.getButtonPanel());
 
         ButtonPanel buttons = view.getButtonPanel();
+
+        view.getAnimalButton().addActionListener(e -> {
+            PetType[] types = PetType.values();
+            PetType next = types[(pet.getType().ordinal() + 1) % types.length];
+            pet.setType(next);
+        });
 
         buttons.getEatButton().addActionListener(e ->
                 care(pet::feed, ItemCatalog.random(ItemType.FOOD)));
