@@ -2,7 +2,7 @@ package view;
 
 import model.Pet;
 import model.PetListener;
-import util.SpriteLoader;
+import utils.SpriteLoader;
 
 import javax.swing.*;
 import java.awt.*;

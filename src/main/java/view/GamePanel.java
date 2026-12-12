@@ -5,7 +5,7 @@ import model.Need;
 import ui.BarPanel;
 import ui.ButtonPanel;
 import ui.ItemOverlay;
-import util.SpriteLoader;
+import utils.SpriteLoader;
 
 import javax.swing.*;
 import java.awt.*;
