@@ -50,7 +50,7 @@ public class GameController {
 
         buttons.getMedicineButton().addActionListener(e -> {
             if (pet.needsMedicine()) {
-                care(pet::giveMedicine, "medicine", "Medizin");
+                care(pet::giveMedicine, "medicine-1", "Medizin");
             }
         });
 

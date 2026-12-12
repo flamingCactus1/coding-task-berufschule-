@@ -3,58 +3,28 @@ package ui;
 import model.Need;
 import model.Pet;
 import model.PetListener;
+import utils.SpriteLoader;
 
-import javax.imageio.ImageIO;
 import javax.swing.JPanel;
 import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.image.BufferedImage;
-import java.io.IOException;
-import java.io.InputStream;
 
 public class BarPanel extends JPanel implements PetListener {
 
-
-    private Need need;
-    private int level;
-    private BufferedImage barImage;
+    private final Need need;
+    private final String folder;
+    private int level = 4;
 
     public BarPanel(Need need) {
         this.need = need;
-        this.level = 4;
-        this.barImage = loadBarSprite(need);
+        this.folder = switch (need) {
+            case FOOD -> "hunger";
+            case DRINK -> "thirstiness";
+            case HEART -> "health";
+            case OUTDOOR -> "walk";
+        };
         setOpaque(false);
-    }
-
-    private BufferedImage loadBarSprite(Need need) {
-        String spriteName;
-
-        switch (need) {
-            case FOOD:
-                spriteName = "hunger";
-                break;
-            case DRINK:
-                spriteName = "thirstiness";
-                break;
-            case HEART:
-                spriteName = "health";
-                break;
-            case OUTDOOR:
-                spriteName = "walk";
-                break;
-            default:
-                spriteName = "hunger";
-        }
-
-        try (InputStream is = getClass().getResourceAsStream("/bars/" + spriteName + ".png")) {
-            if (is != null) {
-                return ImageIO.read(is);
-            }
-        } catch (IOException e) {
-            System.err.println("can not load image: " + spriteName);
-            e.printStackTrace();
-        }
-        return null;
     }
 
     public int getLevel() {
@@ -71,18 +41,22 @@ public class BarPanel extends JPanel implements PetListener {
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
-        if (barImage != null) {
-            double percentage = level / 4.0;
-            int barWidth = (int) (barImage.getWidth() * percentage);
-            if (barWidth > 0) {
-                g.drawImage(barImage.getSubimage(0, 0, barWidth, barImage.getHeight()), 0, 0, null);
-            }
-        }
+
+        int percent = level * 25;                       // 1..4 -> 25..100
+        BufferedImage img = SpriteLoader.get(
+                "bars/" + folder + "/" + folder + "_" + percent);
+
+        // fit into the panel, keep aspect ratio
+        double scale = Math.min((double) getWidth() / img.getWidth(),
+                (double) getHeight() / img.getHeight());
+        int w = (int) (img.getWidth() * scale);
+        int h = (int) (img.getHeight() * scale);
+        g.drawImage(img, (getWidth() - w) / 2, (getHeight() - h) / 2, w, h, null);
     }
 
     @Override
     public Dimension getPreferredSize() {
-        return new Dimension(22, 100);
+        return new Dimension(100, 100);
     }
 
     @Override

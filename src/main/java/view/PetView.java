@@ -41,34 +41,30 @@ public class PetView extends JPanel implements PetListener {
         feedbackTimer.start();
     }
 
+    private static String spriteFor(Pet pet) {
+        String base = switch (pet.getType().name()) {
+            case "HORSE" -> "pferd";
+            case "CAT"   -> "katze";
+            case "OWL"   -> "owl";
+            default      -> "pferd";
+        };
+        return base.equals("owl") ? "owl" : base + "-1";
+    }
+
     @Override
     protected void paintComponent(Graphics g) {
-
         super.paintComponent(g);
 
-        String type = pet.getType()
-                .name().toLowerCase(Locale.ROOT);
-
-        String state;
-
-        if (pet.isSleeping()) {
-            state = "_sleep";
-
-        } else if (pet.needsMedicine()) {
-            state = "_sick";
-
-        } else {
-            state = "_normal";
-        }
-
-        BufferedImage sprite = SpriteLoader.getScaled(
-                type + state, 200, 200
-        );
-
+        BufferedImage sprite = SpriteLoader.getScaled(spriteFor(pet), 200, 200);
         int x = (getWidth() - sprite.getWidth()) / 2;
         int y = (getHeight() - sprite.getHeight()) / 2;
 
-        g.drawImage(sprite, x, y, this);
+        Graphics2D g2 = (Graphics2D) g.create();
+        if (pet.isSleeping()) {
+            g2.setComposite(AlphaComposite.SrcOver.derive(0.5f));  // dimmed = sleeping
+        }
+        g2.drawImage(sprite, x, y, this);
+        g2.dispose();
     }
 
 

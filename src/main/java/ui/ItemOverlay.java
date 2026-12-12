@@ -53,12 +53,13 @@ public class ItemOverlay extends JPanel {
     }
 
     private BufferedImage loadSprite(String name) {
+        if (name == null) return null;
+
         String[] paths = {
                 "/food/" + name + ".png",
                 "/drinks/" + name + ".png",
                 "/medicine/" + name + ".png",
-                "/outdoor/" + name + ".png",
-                "/heart/" + name + ".png"
+                "/icons/" + name + ".png"
         };
 
         for (String path : paths) {
