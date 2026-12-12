@@ -18,7 +18,7 @@ import java.util.Random;
 
 public class ItemOverlay extends JPanel {
 
-    private static final int SCALE = 4;       // sprite size factor
+    private static final int SCALE = 2;       // sprite size factor
     private static final int PET_SIZE = 200;  // must match the size used in PetView
     private static final int MAX_GAP = 60;    // how far from the pet the item may appear
     private static final Random RANDOM = new Random();
