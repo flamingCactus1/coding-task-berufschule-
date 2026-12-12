@@ -1,10 +1,14 @@
 package ui;
 
+import model.Pet;
+import model.PetListener;
+
 import javax.swing.JButton;
 import javax.swing.JPanel;
 import java.awt.GridLayout;
 
-public class ButtonPanel extends JPanel {
+public class ButtonPanel extends JPanel implements PetListener {
+
 
     private JButton eatButton;
     private JButton drinkButton;
@@ -48,6 +52,7 @@ public class ButtonPanel extends JPanel {
     public void updateState(boolean sleeping, boolean needsMedicine) {
         // medecine u see only if needsMedicine == true
         medicineButton.setVisible(needsMedicine);
+
 
         // if he sleep trun off all buttons and change button sleep to "Aufwecken"
         if (sleeping) {
@@ -95,5 +100,13 @@ public class ButtonPanel extends JPanel {
     public JButton getSleepButton() {
         return sleepButton;
     }
+    @Override
+    public void onPetChanged(Pet pet) {
+        updateState(
+                pet.isSleeping(),
+                pet.needsMedicine()
+        );
+    }
+
 }
 
