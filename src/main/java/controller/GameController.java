@@ -6,7 +6,7 @@ import model.PetListener;
 import persistence.management.TimeService;
 import ui.BarPanel;
 import ui.ButtonPanel;
-import ui.ItemCatalog;
+import utils.ItemCatalog;
 import view.GamePanel;
 
 import javax.swing.*;
