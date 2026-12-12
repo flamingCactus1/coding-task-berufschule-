@@ -1,13 +1,3 @@
 {
-  "petType": "HORSE",
-  "needs": {
-    "FOOD": 4,
-    "DRINK": 4,
-    "OUTDOOR": 4,
-    "HEART": 4
-  },
-  "needsMedicine": false,
-  "isSleeping": false,
-  "lasSeen": "2026-12-12T12:56:41.002246200Z",
-  "lastTick": "2026-12-12T12:56:28.655038700Z"
+
 }

@@ -1,10 +1,12 @@
 package controller;
 
+import model.ItemType;
 import model.Pet;
 import model.PetListener;
 import persistence.management.TimeService;
 import ui.BarPanel;
 import ui.ButtonPanel;
+import ui.ItemCatalog;
 import view.GamePanel;
 
 import javax.swing.*;
@@ -37,20 +39,20 @@ public class GameController {
         ButtonPanel buttons = view.getButtonPanel();
 
         buttons.getEatButton().addActionListener(e ->
-                care(pet::feed, "food", "Essen"));
+                care(pet::feed, ItemCatalog.random(ItemType.FOOD)));
 
         buttons.getDrinkButton().addActionListener(e ->
-                care(pet::giveDrink, "drink", "Trinken"));
+                care(pet::giveDrink, ItemCatalog.random(ItemType.DRINK)));
 
         buttons.getWalkButton().addActionListener(e ->
-                care(pet::goOutside, "outdoor", "Rausgehen"));
+                care(pet::goOutside, "draussen_icon", "Rausgehen"));
 
         buttons.getPetButton().addActionListener(e ->
-                care(pet::pet, "heart", "Streicheln"));
+                care(pet::pet, "gesundheit_icon", "Streicheln"));
 
         buttons.getMedicineButton().addActionListener(e -> {
             if (pet.needsMedicine()) {
-                care(pet::giveMedicine, "medicine-1", "Medizin");
+                care(pet::giveMedicine, ItemCatalog.random(ItemType.MEDICINE));
             }
         });
 
@@ -82,6 +84,15 @@ public class GameController {
 
         action.run();
         view.getItemOverlay().show(sprite, label);
+    }
+
+    private void care(Runnable action,
+                      String sprite) {
+
+        if (pet.isSleeping()) return;
+
+        action.run();
+        view.getItemOverlay().show(sprite);
     }
 
     public void setOnTicksApplied(Runnable onTicksApplied) {
