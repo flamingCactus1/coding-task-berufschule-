@@ -30,7 +30,7 @@ public class ItemPickerTest {
     }
 
     @Test
-    void neverPicksSameItemTwiceInARow() {
+    void neverPicksSameItemTwiceInARow() {// check if nothing comming 2 times example  apple apple etc
         ItemPicker picker = new ItemPicker();
         String previous = "";
 
