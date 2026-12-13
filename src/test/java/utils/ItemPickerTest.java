@@ -1,6 +1,7 @@
-package logic;
+package utils;
 
 import org.junit.jupiter.api.Test;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 public class ItemPickerTest {

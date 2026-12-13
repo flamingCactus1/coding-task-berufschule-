@@ -7,7 +7,7 @@ import model.PetType;
 import persistence.management.TimeService;
 import ui.BarPanel;
 import ui.ButtonPanel;
-import utils.ItemCatalog;
+import utils.ItemPicker;
 import view.GamePanel;
 
 import javax.swing.*;
@@ -46,10 +46,10 @@ public class GameController {
         });
 
         buttons.getEatButton().addActionListener(e ->
-                care(pet::feed, ItemCatalog.random(ItemType.FOOD)));
+                care(pet::feed, ItemPicker.pick(ItemType.FOOD)));
 
         buttons.getDrinkButton().addActionListener(e ->
-                care(pet::giveDrink, ItemCatalog.random(ItemType.DRINK)));
+                care(pet::giveDrink, ItemPicker.pick(ItemType.DRINK)));
 
         buttons.getWalkButton().addActionListener(e ->
                 care(pet::goOutside, "draussen_icon", "Rausgehen"));
@@ -59,7 +59,7 @@ public class GameController {
 
         buttons.getMedicineButton().addActionListener(e -> {
             if (pet.needsMedicine()) {
-                care(pet::giveMedicine, ItemCatalog.random(ItemType.MEDICINE));
+                care(pet::giveMedicine, ItemPicker.pick(ItemType.MEDICINE));
             }
         });
 

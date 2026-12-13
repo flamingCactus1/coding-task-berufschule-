@@ -37,7 +37,7 @@ public class ButtonPanel extends JPanel implements PetListener {
         medicineButton.addActionListener(e -> System.out.println("Geklickt: Medizin"));
         sleepButton.addActionListener(e -> System.out.println("Geklickt: Tiefschlaf"));
 
-        // Додаємо всі кнопки на панель
+        // Add all buttons to the panel
         add(eatButton);
         add(drinkButton);
         add(walkButton);
