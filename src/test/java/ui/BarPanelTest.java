@@ -7,13 +7,13 @@ import static org.junit.jupiter.api.Assertions.*;
 public class BarPanelTest {
 
     @Test
-    void defaultLevelIsMaxFour() {
+    void defaultLevelIsMaxFour() {//make sure that need.food 4 is
         BarPanel panel = new BarPanel(Need.FOOD);
         assertEquals(4, panel.getLevel(), "The starting level of the scale should be 4");
     }
 
     @Test
-    void setLevelUpdatesValueWithinRange() {
+    void setLevelUpdatesValueWithinRange() {//test lvl 1234
         BarPanel panel = new BarPanel(Need.FOOD);
 
         panel.setLevel(1);
@@ -30,7 +30,7 @@ public class BarPanelTest {
     }
 
     @Test
-    void setLevelIgnoresInvalidValues() {
+    void setLevelIgnoresInvalidValues() {//put 3 lvl and then test 5 0 etc.
         BarPanel panel = new BarPanel(Need.FOOD);
         panel.setLevel(3);
 
@@ -42,7 +42,7 @@ public class BarPanelTest {
     }
 
     @Test
-    void allNeedTypesCanBeInstantiated() {
+    void allNeedTypesCanBeInstantiated() {//tets if all 4 work
         assertDoesNotThrow(() -> new BarPanel(Need.FOOD));
         assertDoesNotThrow(() -> new BarPanel(Need.DRINK));
         assertDoesNotThrow(() -> new BarPanel(Need.OUTDOOR));
