@@ -9,7 +9,7 @@ public class ButtonPanelTest {
     @Test
     void panelHasAllSixButtons() {
         ButtonPanel panel = new ButtonPanel();
-
+//check if all 6 button != null
         assertNotNull(panel.getEatButton(), "Eat button should exist");
         assertNotNull(panel.getDrinkButton(), "Drink button should exist");
         assertNotNull(panel.getWalkButton(), "Walk button should exist");
@@ -21,7 +21,7 @@ public class ButtonPanelTest {
     @Test
     void buttonsHaveCorrectText() {
         ButtonPanel panel = new ButtonPanel();
-
+//test 4 all lables
         assertEquals("Essen", panel.getEatButton().getText());
         assertEquals("Trinken", panel.getDrinkButton().getText());
         assertEquals("Rausgehen", panel.getWalkButton().getText());
@@ -33,7 +33,7 @@ public class ButtonPanelTest {
     @Test
     void layoutIsGridLayoutTwoByThree() {
         ButtonPanel panel = new ButtonPanel();
-
+//test if gridloyout = rows 2 and colums 3
         assertTrue(panel.getLayout() instanceof GridLayout, "Layout manager should be GridLayout");
         GridLayout layout = (GridLayout) panel.getLayout();
         assertEquals(2, layout.getRows(), "Should have 2 rows");
