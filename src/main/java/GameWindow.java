@@ -1,11 +1,10 @@
 import controller.GameController;
 import model.Pet;
-import persistence.management.TimeService;
+import service.TimeService;
 import utils.Config;
 import view.GamePanel;
 
 import javax.swing.*;
-import java.time.Instant;
 
 public class GameWindow extends JFrame {
 

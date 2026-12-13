@@ -5,7 +5,7 @@ import model.PetType;
 import persistence.data.SavedState;
 import persistence.management.AutoSaver;
 import persistence.management.SaveManager;
-import persistence.management.TimeService;
+import service.TimeService;
 import utils.Config;
 import view.GamePanel;
 import view.MainFrame;

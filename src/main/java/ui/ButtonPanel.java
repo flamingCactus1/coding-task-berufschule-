@@ -37,7 +37,7 @@ public class ButtonPanel extends JPanel implements PetListener {
         medicineButton.addActionListener(e -> System.out.println("Geklickt: Medizin"));
         sleepButton.addActionListener(e -> System.out.println("Geklickt: Tiefschlaf"));
 
-        // Додаємо всі кнопки на панель
+        // Add all buttons to the panel
         add(eatButton);
         add(drinkButton);
         add(walkButton);
@@ -50,11 +50,11 @@ public class ButtonPanel extends JPanel implements PetListener {
 
 
     public void updateState(boolean sleeping, boolean needsMedicine) {
-        // medecine u see only if needsMedicine == true
+        // medicine u see only if needsMedicine == true
         medicineButton.setVisible(needsMedicine);
 
 
-        // if he sleep trun off all buttons and change button sleep to "Aufwecken"
+        // if he sleep run off all buttons and change button sleep to "Aufwecken"
         if (sleeping) {
             eatButton.setEnabled(false);
             drinkButton.setEnabled(false);
