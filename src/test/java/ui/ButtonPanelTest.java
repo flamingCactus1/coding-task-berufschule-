@@ -7,19 +7,19 @@ import static org.junit.jupiter.api.Assertions.*;
 public class ButtonPanelTest {
 
     @Test
-    void panelHasAllSixButtons() {
+    void panelHasAllSixButtons() {//check if 6 buttons exist
         ButtonPanel panel = new ButtonPanel();
 
-        assertNotNull(panel.getEatButton(), "Кнопка Essen має існувати");
-        assertNotNull(panel.getDrinkButton(), "Кнопка Trinken має існувати");
-        assertNotNull(panel.getWalkButton(), "Кнопка Rausgehen має існувати");
-        assertNotNull(panel.getPetButton(), "Кнопка Streicheln має існувати");
-        assertNotNull(panel.getMedicineButton(), "Кнопка Medizin має існувати");
-        assertNotNull(panel.getSleepButton(), "Кнопка Tiefschlaf має існувати");
+        assertNotNull(panel.getEatButton(), "Der Essen-Button sollte existieren");
+        assertNotNull(panel.getDrinkButton(), "Der Trinken-Button sollte existieren");
+        assertNotNull(panel.getWalkButton(), "Der Rausgehen-Button sollte existieren");
+        assertNotNull(panel.getPetButton(), "Der Streicheln-Button sollte existieren");
+        assertNotNull(panel.getMedicineButton(), "Der Medizin-Button sollte existieren");
+        assertNotNull(panel.getSleepButton(), "Der Tiefschlaf-Button sollte existieren");
     }
 
     @Test
-    void buttonsHaveCorrectText() {
+    void buttonsHaveCorrectText() {//check text exp eesen == essen
         ButtonPanel panel = new ButtonPanel();
 
         assertEquals("Essen", panel.getEatButton().getText());
@@ -34,9 +34,9 @@ public class ButtonPanelTest {
     void layoutIsGridLayoutTwoByThree() {
         ButtonPanel panel = new ButtonPanel();
 
-        assertTrue(panel.getLayout() instanceof GridLayout, "Менеджер компонування має бути GridLayout");
+        assertTrue(panel.getLayout() instanceof GridLayout, "Der Layout-Manager sollte GridLayout sein");
         GridLayout layout = (GridLayout) panel.getLayout();
-        assertEquals(2, layout.getRows(), "Має бути 2 рядки");
-        assertEquals(3, layout.getColumns(), "Має бути 3 стовпчики");
+        assertEquals(2, layout.getRows(), "Es sollten 2 Zeilen sein");
+        assertEquals(3, layout.getColumns(), "Es sollten 3 Spalten sein");
     }
 }

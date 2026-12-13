@@ -14,9 +14,7 @@ public class ButtonPanel extends JPanel {
     private JButton sleepButton;
 
     public ButtonPanel() {
-
         setLayout(new GridLayout(2, 3, 5, 5));
-
 
         eatButton = new JButton("Essen");
         drinkButton = new JButton("Trinken");
@@ -24,23 +22,21 @@ public class ButtonPanel extends JPanel {
         petButton = new JButton("Streicheln");
         medicineButton = new JButton("Medizin");
         sleepButton = new JButton("Tiefschlaf");
-
-
+//Listener
         eatButton.addActionListener(e -> System.out.println("Geklickt: Essen"));
         drinkButton.addActionListener(e -> System.out.println("Geklickt: Trinken"));
         walkButton.addActionListener(e -> System.out.println("Geklickt: Rausgehen"));
         petButton.addActionListener(e -> System.out.println("Geklickt: Streicheln"));
         medicineButton.addActionListener(e -> System.out.println("Geklickt: Medizin"));
         sleepButton.addActionListener(e -> System.out.println("Geklickt: Tiefschlaf"));
-
-        // Додаємо всі кнопки на панель
+//buttons
         add(eatButton);
         add(drinkButton);
         add(walkButton);
         add(petButton);
         add(medicineButton);
         add(sleepButton);
-
+//4 start
         updateState(false, false);
     }
 
@@ -96,4 +92,3 @@ public class ButtonPanel extends JPanel {
         return sleepButton;
     }
 }
-
