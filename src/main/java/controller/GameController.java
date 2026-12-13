@@ -4,7 +4,7 @@ import model.ItemType;
 import model.Pet;
 import model.PetListener;
 import model.PetType;
-import persistence.management.TimeService;
+import service.TimeService;
 import ui.BarPanel;
 import ui.ButtonPanel;
 import utils.ItemPicker;

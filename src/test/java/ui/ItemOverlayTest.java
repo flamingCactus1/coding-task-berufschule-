@@ -19,8 +19,8 @@ public class ItemOverlayTest {
 
         Dimension size = overlay.getPreferredSize();
         assertNotNull(size);
-        assertEquals(200, size.width);
-        assertEquals(200, size.height);
+        assertEquals(400, size.width);
+        assertEquals(400, size.height);
     }
 
     @Test

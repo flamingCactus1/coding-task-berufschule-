@@ -50,11 +50,11 @@ public class ButtonPanel extends JPanel implements PetListener {
 
 
     public void updateState(boolean sleeping, boolean needsMedicine) {
-        // medecine u see only if needsMedicine == true
+        // medicine u see only if needsMedicine == true
         medicineButton.setVisible(needsMedicine);
 
 
-        // if he sleep trun off all buttons and change button sleep to "Aufwecken"
+        // if he sleep run off all buttons and change button sleep to "Aufwecken"
         if (sleeping) {
             eatButton.setEnabled(false);
             drinkButton.setEnabled(false);
