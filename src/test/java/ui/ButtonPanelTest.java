@@ -7,7 +7,7 @@ import static org.junit.jupiter.api.Assertions.*;
 public class ButtonPanelTest {
 
     @Test
-    void panelHasAllSixButtons() {//check if 6 buttons exist
+    void panelHasAllSixButtons() {//check if exixt 6 buttons !=null
         ButtonPanel panel = new ButtonPanel();
 
         assertNotNull(panel.getEatButton(), "Der Essen-Button sollte existieren");
@@ -19,7 +19,7 @@ public class ButtonPanelTest {
     }
 
     @Test
-    void buttonsHaveCorrectText() {//check text exp eesen == essen
+    void buttonsHaveCorrectText() {//check text in buttons
         ButtonPanel panel = new ButtonPanel();
 
         assertEquals("Essen", panel.getEatButton().getText());

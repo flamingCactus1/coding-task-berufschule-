@@ -14,14 +14,17 @@ public class ButtonPanel extends JPanel {
     private JButton sleepButton;
 
     public ButtonPanel() {
+
         setLayout(new GridLayout(2, 3, 5, 5));
 
+//6 buttons new
         eatButton = new JButton("Essen");
         drinkButton = new JButton("Trinken");
         walkButton = new JButton("Rausgehen");
         petButton = new JButton("Streicheln");
         medicineButton = new JButton("Medizin");
         sleepButton = new JButton("Tiefschlaf");
+
 //Listener
         eatButton.addActionListener(e -> System.out.println("Geklickt: Essen"));
         drinkButton.addActionListener(e -> System.out.println("Geklickt: Trinken"));
@@ -29,14 +32,15 @@ public class ButtonPanel extends JPanel {
         petButton.addActionListener(e -> System.out.println("Geklickt: Streicheln"));
         medicineButton.addActionListener(e -> System.out.println("Geklickt: Medizin"));
         sleepButton.addActionListener(e -> System.out.println("Geklickt: Tiefschlaf"));
-//buttons
+
+        //add buttons
         add(eatButton);
         add(drinkButton);
         add(walkButton);
         add(petButton);
         add(medicineButton);
         add(sleepButton);
-//4 start
+
         updateState(false, false);
     }
 
@@ -92,3 +96,4 @@ public class ButtonPanel extends JPanel {
         return sleepButton;
     }
 }
+
