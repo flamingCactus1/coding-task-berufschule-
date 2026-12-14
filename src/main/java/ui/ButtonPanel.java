@@ -14,7 +14,7 @@ public class ButtonPanel extends JPanel {
     private JButton sleepButton;
 
     public ButtonPanel() {
-
+//(Rows / Zeilen2 (Columns / Spalten) 3 (Horizontal Gap / hgap)  5 (Horizontal Gap / hgap) 5
         setLayout(new GridLayout(2, 3, 5, 5));
 
 //6 buttons new
